@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OK FITNESS</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 22px;
+  background: #172438;
+}
+
+header h1 {
+  color: #48d6a0;
+  letter-spacing: 3px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.welcome h2 { color: #48d6a0; }
+
+h2, h3 { margin-top: 10px; }
+
+.levels, .modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  background: #243448;
+  border: 1px solid #40536a;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.card button, .action {
+  background: #48d6a0;
+  color: #10251d;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 5px;
+}
+
+button:hover { opacity: .85; }
+
+#workout {
+  display: none;
+  background: #1b2b3e;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.exercise {
+  background: #293d52;
+  padding: 14px;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+
+.exercise label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.exercise input {
+  width: 20px;
+  height: 20px;
+  accent-color: #48d6a0;
+}
+
+.progress-bg {
+  background: #39495c;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressBar {
+  background: #48d6a0;
+  width: 0%;
+  height: 100%;
+  transition: .3s;
+}
+
+#timer {
+  font-size: 35px;
+  color: #48d6a0;
+  text-align: center;
+  margin: 15px;
+}
+
+#message {
+  color: #48d6a0;
+  text-align: center;
+}
+
+<section class="card" style="margin:25px 0;">
+  <h2 style="color:#48d6a0;">🎬 OK FITNESS ANIMATION ACADEMY</h2>
+  <p>Learn every exercise with animated demonstrations.</p>
+
+  <h3>1. Full Body Exercise Animation</h3>
+
+  <div style="position:relative;padding-bottom:56.25%;height:0;">
+    <iframe
+      src="https://www.youtube.com/embed/40LH6ftMSus"
+      title="Animated full body workout tutorial"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h3>2. Indian Hindi Animated Workouts</h3>
+  <p>Find Hindi animated exercise tutorials:</p>
+  <a
+    href="https://www.youtube.com/results?search_query=Hindi+3D+animated+workout+tutorial"
+    target="_blank"
+    style="color:#48d6a0;">
+    Watch Hindi Animation Tutorials →
+  </a>
+
+  <h3>3. Learn Correct Push-up Technique</h3>
+  <a
+    href="https://www.youtube.com/results?search_query=3D+animated+push+up+tutorial+Hindi"
+    target="_blank"
+    style="color:#48d6a0;">
+    Watch Push-up Tutorials →
+  </a>
+</section>
+
+footer {
+  text-align: center;
+  color: #9ca3af;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>OK FITNESS 💪</h1>
+  <p>YOUR FITNESS. YOUR GOALS. YOUR JOURNEY.</p>
+</header>
+
+<main>
+
+<section class="welcome">
+  <h2>WELCOME TO OK FITNESS</h2>
+  <p>Train Hard. Stay Strong. Achieve Your Goals.</p>
+  <h3>Choose Your Training Level</h3>
+</section>
+
+<section class="levels">
+
+  <div class="card">
+    <h2>01. Beginner</h2>
+    <p>Build your foundation.</p>
+    <p>20 Minutes</p>
+    <button onclick="chooseLevel('Beginner')">Start Training</button>
+  </div>
+
+  <div class="card">
+    <h2>02. Intermediate</h2>
+    <p>Improve your strength.</p>
+    <p>30 Minutes</p>
+    <button onclick="chooseLevel('Intermediate')">Start Training</button>
+  </div>
+
+  <div class="card">
+    <h2>03. Advanced</h2>
+    <p>Challenge your fitness.</p>
+    <p>40 Minutes</p>
+    <button onclick="chooseLevel('Advanced')">Start Training</button>
+  </div>
+
+</section>
+
+<section class="modes">
+  <div class="card">
+    <h3>General Fitness</h3>
+    <p>Strength, flexibility and stamina.</p>
+  </div>
+  <div class="card">
+    <h3>Athlete Training 🏏</h3>
+    <p>Speed, agility and athletic strength.</p>
+  </div>
+</section>
+
+<section id="workout">
+  <h2 id="levelTitle">Your Workout</h2>
+  <p id="workoutDescription"></p>
+
+  <h3>Today's Exercises</h3>
+  <div id="exerciseList"></div>
+
+  <h3>Workout Progress</h3>
+  <div class="progress-bg">
+    <div id="progressBar"></div>
+  </div>
+  <p id="progressText">0% completed</p>
+
+  <h3>Workout Timer</h3>
+  <div id="timer">00:00</div>
+
+  <div style="text-align:center">
+    <button class="action" onclick="startTimer()">Start Timer</button>
+    <button class="action" onclick="pauseTimer()">Pause</button>
+    <button class="action" onclick="resetTimer()">Reset</button>
+  </div>
+
+  <p id="message"></p>
+
+  <button class="action" onclick="goBack()">Choose Another Level</button>
+</section>
+
+<section class="card">
+  <h3>Recovery Reminder ❤️</h3>
+  <p>Sleep well, drink water, eat nutritious food and allow muscles to recover.</p>
+  <p>Take rest days when needed. Stop if you feel sharp pain or dizziness.</p>
+</section>
+
+</main>
+
+<section class="card" style="margin:25px 0;">
+  <h2 style="color:#48d6a0;">🎬 OK FITNESS ANIMATION ACADEMY</h2>
+  <p>Learn every exercise with animated demonstrations.</p>
+
+  <h3>1. Full Body Exercise Animation</h3>
+
+  <div style="position:relative;padding-bottom:56.25%;height:0;">
+    <iframe
+      src="https://www.youtube.com/embed/40LH6ftMSus"
+      title="Animated full body workout tutorial"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h3>2. Indian Hindi Animated Workouts</h3>
+  <p>Find Hindi animated exercise tutorials:</p>
+  <a
+    href="https://www.youtube.com/results?search_query=Hindi+3D+animated+workout+tutorial"
+    target="_blank"
+    style="color:#48d6a0;">
+    Watch Hindi Animation Tutorials →
+  </a>
+
+  <h3>3. Learn Correct Push-up Technique</h3>
+  <a
+    href="https://www.youtube.com/results?search_query=3D+animated+push+up+tutorial+Hindi"
+    target="_blank"
+    style="color:#48d6a0;">
+    Watch Push-up Tutorials →
+  </a>
+</section>
+
+<footer>
+  © 2026 OK FITNESS | BUILD YOUR BEST SELF
+</footer>
+
+<script>
+
+const workouts = {
+  Beginner: [
+    ["Warm-up", 3],
+    ["Wall or Knee Push-ups", 2],
+    ["Bodyweight Squats", 3],
+    ["Plank", 2],
+    ["Marching in Place", 3],
+    ["Glute Bridges", 2],
+    ["Stretching", 5]
+  ],
+
+  Intermediate: [
+    ["Warm-up", 5],
+    ["Standard Push-ups", 3],
+    ["Bodyweight Squats", 4],
+    ["Lunges", 3],
+    ["Plank", 3],
+    ["Mountain Climbers", 3],
+    ["Glute Bridges", 3],
+    ["Stretching", 6]
+  ],
+
+  Advanced: [
+    ["Warm-up", 5],
+    ["Push-ups", 5],
+    ["Diamond Push-ups", 3],
+    ["Squats", 5],
+    ["Lunges", 4],
+    ["Burpees", 3],
+    ["Plank", 3],
+    ["Mountain Climbers", 4],
+    ["Stretching", 8]
+  ]
+};
+
+let selectedLevel = "";
+let seconds = 0;
+let timerInterval = null;
+
+function chooseLevel(level) {
+  selectedLevel = level;
+
+  document.getElementById("levelTitle").textContent =
+    level + " Workout";
+
+  document.getElementById("workoutDescription").textContent =
+    "Complete your exercises at your own pace. Rest when needed.";
+
+  const list = document.getElementById("exerciseList");
+  list.innerHTML = "";
+
+  workouts[level].forEach((exercise, index) => {
+    const item = document.createElement("div");
+    item.className = "exercise";
+
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.addEventListener("change", updateProgress);
+
+    const name = document.createElement("span");
+    name.textContent =
+      exercise[0] + " — " + exercise[1] + " minutes";
+
+    label.appendChild(checkbox);
+    label.appendChild(name);
+    item.appendChild(label);
+    list.appendChild(item);
+  });
+
+  updateProgress();
+
+  document.getElementById("workout").style.display = "block";
+  document.getElementById("workout").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function updateProgress() {
+  const boxes = document.querySelectorAll("#exerciseList input");
+  const completed = document.querySelectorAll(
+    "#exerciseList input:checked"
+  ).length;
+
+  const percent = Math.round(
+    completed / boxes.length * 100
+  );
+
+  document.getElementById("progressBar").style.width =
+    percent + "%";
+
+  document.getElementById("progressText").textContent =
+    percent + "% completed (" + completed +
+    "/" + boxes.length + " exercises)";
+
+  document.getElementById("message").textContent =
+    percent === 100
+      ? "Amazing! Workout completed! 💪"
+      : "";
+}
+
+function displayTimer() {
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+
+  document.getElementById("timer").textContent =
+    String(min).padStart(2, "0") + ":" +
+    String(sec).padStart(2, "0");
+}
+
+function startTimer() {
+  if (timerInterval) return;
+
+  timerInterval = setInterval(() => {
+    seconds++;
+    displayTimer();
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  seconds = 0;
+  displayTimer();
+}
+
+function goBack() {
+  pauseTimer();
+  document.getElementById("workout").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+</script>
+
+</body>
+</html>
